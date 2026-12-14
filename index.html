@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>개인정보처리방침 · PromptShield / CleanClip / RealDeal</title>
+<meta name="description" content="PromptShield, CleanClip, RealDeal 크롬 확장프로그램의 개인정보처리방침. 모든 처리는 브라우저 안에서만 이루어지며 어떤 데이터도 수집·전송하지 않습니다." />
+<style>
+  :root {
+    --bg: #f6f8fb;
+    --card: #ffffff;
+    --text: #101828;
+    --muted: #5b6779;
+    --line: #e4e9f0;
+    --soft: #f2f5f9;
+    --accent: #0f766e;
+    --accent-2: #0ea5e9;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+      "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR", "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.72;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: #0b63b8; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .hero {
+    background:
+      radial-gradient(700px 320px at 85% -20%, rgba(14,165,233,.22), rgba(0,0,0,0)),
+      linear-gradient(150deg, #063a34 0%, #0b2233 100%);
+    color: #fff;
+    padding: 54px 24px 66px;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; }
+  .brand {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12.5px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase;
+    color: #7fe3d0;
+  }
+  .brand i { width: 22px; height: 22px; border-radius: 7px; background: linear-gradient(135deg, #10b981, #0ea5e9); display: inline-block; }
+  h1 { font-size: 32px; line-height: 1.3; letter-spacing: -1px; margin: 14px 0 10px; font-weight: 800; }
+  .lede { margin: 0; color: rgba(255,255,255,.72); font-size: 15.5px; }
+  .meta { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 12.5px; padding: 4px 11px; border-radius: 999px;
+    background: rgba(255,255,255,.10); border: 1px solid rgba(255,255,255,.18);
+    color: rgba(255,255,255,.85);
+  }
+
+  main { margin-top: -34px; padding: 0 24px 70px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    box-shadow: 0 10px 30px -18px rgba(16,24,40,.28), 0 2px 6px rgba(16,24,40,.04);
+    padding: 30px 32px 34px;
+  }
+
+  .langbar {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+    padding-bottom: 18px; margin-bottom: 8px; border-bottom: 1px solid var(--line);
+  }
+  .seg { display: inline-flex; background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+  .seg { flex: 0 0 auto; }
+  .seg button {
+    font: inherit; font-size: 13px; font-weight: 700; color: var(--muted); background: transparent;
+    border: 0; border-radius: 999px; padding: 5px 14px; cursor: pointer;
+    white-space: nowrap; flex: 0 0 auto;
+  }
+  .seg button[aria-pressed="true"] { background: #fff; color: var(--text); box-shadow: 0 1px 3px rgba(16,24,40,.14); }
+  .langbar .upd { margin-left: auto; font-size: 12.5px; color: var(--muted); }
+
+  section { margin-top: 30px; }
+  h2 {
+    font-size: 18px; font-weight: 800; letter-spacing: -.3px; margin: 0 0 10px;
+    display: flex; align-items: baseline; gap: 9px;
+  }
+  h2 .n {
+    font-size: 12px; font-weight: 800; color: var(--accent); background: #e7f6f3;
+    border-radius: 6px; padding: 1px 7px; letter-spacing: .02em;
+  }
+  p { margin: 0 0 12px; }
+  ul { margin: 0 0 12px; padding-left: 20px; }
+  li { margin: 5px 0; }
+  .muted { color: var(--muted); }
+  small { font-size: 13px; color: var(--muted); }
+
+  .tldr {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 6px 0 4px;
+  }
+  .tldr div {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px;
+  }
+  .tldr b { display: block; font-size: 14.5px; margin-bottom: 3px; }
+  .tldr span { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  .tablewrap { overflow-x: auto; margin: 4px 0 8px; border: 1px solid var(--line); border-radius: 12px; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14px; }
+  th, td { padding: 11px 14px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--soft); font-weight: 700; font-size: 13px; color: #344054; white-space: nowrap; }
+  tr:last-child td { border-bottom: 0; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 13px; background: var(--soft); border: 1px solid var(--line);
+    border-radius: 6px; padding: 1px 6px;
+  }
+  .callout {
+    border-left: 3px solid var(--accent); background: #f4faf8; border-radius: 0 10px 10px 0;
+    padding: 12px 16px; font-size: 14.5px; margin: 14px 0 4px;
+  }
+  .contact {
+    margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: baseline;
+  }
+  .contact b { font-size: 15px; }
+  .contact a { font-size: 15px; font-weight: 700; }
+  footer { text-align: center; font-size: 12.5px; color: var(--muted); padding: 26px 24px 40px; }
+
+  [data-lang] { display: none; }
+  [data-lang].on { display: block; }
+
+  @media (max-width: 640px) {
+    h1 { font-size: 26px; }
+    .card { padding: 22px 18px 26px; border-radius: 14px; }
+    .tldr { grid-template-columns: 1fr; }
+    .hero { padding: 40px 18px 60px; }
+    main { padding: 0 14px 50px; }
+    .langbar .upd { width: 100%; margin-left: 0; }
+  }
+  @media print {
+    .hero { color: #000; background: #fff; padding: 0 0 18px; }
+    .brand, .lede, .chip { color: #333; }
+    main { margin: 0; padding: 0; }
+    .card { box-shadow: none; border: 0; padding: 0; }
+    .langbar, footer { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="wrap">
+    <span class="brand"><i></i>Chrome Extensions</span>
+    <h1><span class="swap" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</span></h1>
+    <p class="lede" data-lang="ko">PromptShield · CleanClip · RealDeal — 세 확장프로그램에 공통으로 적용됩니다.</p>
+    <p class="lede" data-lang="en">Privacy Policy for PromptShield, CleanClip and RealDeal.</p>
+    <div class="meta">
+      <span class="chip swap" data-ko="시행일 2026-12-14" data-en="Effective 2026-12-14">시행일 2026-12-14</span>
+      <span class="chip">PromptShield 1.0.0 · CleanClip 1.0.0 · RealDeal 1.0.0</span>
+      <span class="chip swap" data-ko="문의 tinytools.info@gmail.com" data-en="Contact tinytools.info@gmail.com">문의 tinytools.info@gmail.com</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <div class="wrap">
+    <div class="card">
+
+      <div class="langbar">
+        <div class="seg" role="group" aria-label="Language">
+          <button type="button" data-set="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-set="en" aria-pressed="false">English</button>
+        </div>
+        <span class="upd" data-lang="ko">최종 업데이트 2026년 12월 14일</span>
+        <span class="upd" data-lang="en">Last updated December 14, 2026</span>
+      </div>
+
+      <!-- ===================================================== 한국어 -->
+      <div data-lang="ko" class="on">
+
+        <section>
+          <h2><span class="n">요약</span>데이터를 수집하지 않습니다</h2>
+          <p>PromptShield, CleanClip, RealDeal(이하 “확장프로그램”)은 <b>어떤 개인정보도 수집·전송·판매하지 않습니다.</b>
+            모든 처리는 사용자의 브라우저(기기) 안에서만 이루어지며, 개발자나 제3자가 그 내용을 볼 수 있는 서버는 존재하지 않습니다.</p>
+          <div class="tldr">
+            <div><b>수집 없음</b><span>계정·이름·이메일·위치 등 어떤 개인정보도 받지 않습니다.</span></div>
+            <div><b>전송 없음</b><span>외부 서버로 보내는 요청이 없습니다. 분석·광고 SDK도 없습니다.</span></div>
+            <div><b>기기 안에서만</b><span>설정과 기록은 <code>chrome.storage.local</code>에만 저장됩니다.</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2><span class="n">1</span>기기에 저장되는 항목</h2>
+          <p>확장프로그램의 기능을 유지하기 위해 아래 항목만 사용자의 브라우저 저장소(<code>chrome.storage.local</code>)에 저장합니다.
+            이 값은 사용자의 기기를 벗어나지 않으며, 개발자는 접근할 수 없습니다.</p>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr><th>확장프로그램</th><th>저장 항목</th><th>목적</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PromptShield</td>
+                  <td>보호 켜기/끄기, 감지 유형 설정, Enter 전송 잠금 설정, 사용자가 직접 입력한 키워드 목록, 오늘의 감지·가림 횟수</td>
+                  <td>민감정보 감지와 화면 표시를 사용자의 설정대로 유지</td>
+                </tr>
+                <tr>
+                  <td>CleanClip</td>
+                  <td>추출 옵션(이미지·링크·표·메타데이터 포함 여부)</td>
+                  <td>다음에 페이지를 클리핑할 때 같은 옵션을 적용</td>
+                </tr>
+                <tr>
+                  <td>RealDeal</td>
+                  <td>찜한 상품 목록, 상품별 가격 스냅샷(상품당 최대 60개)</td>
+                  <td>가격 기록과 최저가 비교를 기기에서 계산</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted"><small>저장된 값은 확장프로그램을 삭제하거나 브라우저 저장 데이터를 지우면 즉시 사라집니다. 별도의 백업이나 서버 보관은 없습니다.</small></p>
+        </section>
+
+        <section>
+          <h2><span class="n">2</span>페이지를 읽는 시점과 범위</h2>
+          <ul>
+            <li><b>PromptShield</b> — ChatGPT(<code>chatgpt.com</code>, <code>chat.openai.com</code>), Claude(<code>claude.ai</code>), Gemini(<code>gemini.google.com</code>)의 <b>입력창에 입력된 텍스트만</b> 읽어 민감정보 패턴을 찾습니다. 그 텍스트는 기기 안에서 검사되며 어디에도 전송되지 않습니다. 입력창이 아닌 페이지 내용은 읽지 않습니다.</li>
+            <li><b>CleanClip</b> — 사용자가 확장프로그램 아이콘을 누르거나 단축키를 실행한 <b>그 순간의 현재 탭</b>만 읽어 마크다운으로 변환합니다. 상시 접근 권한이나 백그라운드 수집은 없습니다.</li>
+            <li><b>RealDeal</b> — 쿠팡, 아마존, 알리익스프레스, 11번가, G마켓, 스마트스토어의 <b>상품 페이지에서 가격·정가·할인 표시 요소만</b> 읽습니다. 읽은 값은 기기에 기록되어 최저가 비교에 쓰입니다.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2><span class="n">3</span>제3자 제공과 외부 전송</h2>
+          <ul>
+            <li>확장프로그램은 자체 서버를 사용하지 않으며, 어떤 데이터도 외부로 전송하지 않습니다.</li>
+            <li>광고·분석·추적 도구를 포함하지 않습니다.</li>
+            <li>외부 CDN이나 원격 코드를 불러오지 않습니다. 확장프로그램에 포함된 파일만 실행됩니다.</li>
+            <li>팝업 안의 <b>SPONSOR</b> 표시 영역에 제휴 링크가 있을 수 있습니다. 사용자가 그 링크를 직접 누르면 외부 사이트로 이동하며, 이후에는 해당 사이트의 개인정보처리방침이 적용됩니다. 확장프로그램이 사용자의 정보를 그 사이트로 넘겨주지는 않습니다.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2><span class="n">4</span>아동의 개인정보</h2>
+          <p>확장프로그램은 만 14세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 알면서 수집하지 않습니다.</p>
+        </section>
+
+        <section>
+          <h2><span class="n">5</span>방침의 변경</h2>
+          <p>기능이 바뀌어 저장 항목이나 권한이 달라지면 이 페이지를 갱신하고 상단의 최종 업데이트 날짜를 수정합니다. 중요한 변경이 있을 때는 확장프로그램 업데이트 설명에도 함께 알립니다.</p>
+        </section>
+
+        <div class="callout">요약하면 — <b>무엇도 수집하지 않고, 무엇도 보내지 않습니다.</b> 설정과 기록은 사용자의 브라우저에만 남습니다.</div>
+
+        <div class="contact">
+          <b>문의</b>
+          <a href="mailto:tinytools.info@gmail.com">tinytools.info@gmail.com</a>
+          <small class="muted">개인정보 관련 문의는 위 메일로 보내 주세요.</small>
+        </div>
+      </div>
+
+      <!-- ===================================================== English -->
+      <div data-lang="en">
+
+        <section>
+          <h2><span class="n">Summary</span>We do not collect your data</h2>
+          <p>PromptShield, CleanClip and RealDeal (the “extensions”) <b>do not collect, transmit or sell any personal data.</b>
+            Everything happens inside your browser, on your device. There is no server that stores your content, and no one — including the developer — can read it.</p>
+          <div class="tldr">
+            <div><b>No collection</b><span>No account, name, email, location or other personal data is requested.</span></div>
+            <div><b>No transmission</b><span>No requests to external servers, and no analytics or ad SDKs.</span></div>
+            <div><b>On your device only</b><span>Settings and history live in <code>chrome.storage.local</code>.</span></div>
+          </div>
+        </section>
+
+        <section>
+          <h2><span class="n">1</span>What is stored on your device</h2>
+          <p>The extensions keep only the items below in your browser’s local storage (<code>chrome.storage.local</code>).
+            They never leave your device, and the developer has no access to them.</p>
+          <div class="tablewrap">
+            <table>
+              <thead>
+                <tr><th>Extension</th><th>Stored items</th><th>Purpose</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>PromptShield</td>
+                  <td>On/off state, which data types to detect, “hold Enter” setting, the keyword list you typed yourself, today’s detection and masking counters</td>
+                  <td>Keep detecting and masking exactly as you configured</td>
+                </tr>
+                <tr>
+                  <td>CleanClip</td>
+                  <td>Extraction options (images, links, tables, front matter)</td>
+                  <td>Reuse the same options the next time you clip a page</td>
+                </tr>
+                <tr>
+                  <td>RealDeal</td>
+                  <td>Watch list, per-product price snapshots (up to 60 per product)</td>
+                  <td>Compute price history and lowest-price comparison locally</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="muted"><small>Stored values disappear as soon as you remove the extension or clear your browser’s site data. There is no backup and no server copy.</small></p>
+        </section>
+
+        <section>
+          <h2><span class="n">2</span>When and what pages are read</h2>
+          <ul>
+            <li><b>PromptShield</b> — reads <b>only the text inside the prompt box</b> on ChatGPT (<code>chatgpt.com</code>, <code>chat.openai.com</code>), Claude (<code>claude.ai</code>) and Gemini (<code>gemini.google.com</code>) to look for sensitive-data patterns. That text is checked on your device and is never sent anywhere. It does not read the rest of the page.</li>
+            <li><b>CleanClip</b> — reads <b>only the current tab, at the moment you click the icon or press the shortcut</b>, to convert that page to Markdown. There is no persistent access and no background collection.</li>
+            <li><b>RealDeal</b> — reads <b>only the price, list-price and discount elements on product pages</b> of Coupang, Amazon, AliExpress, 11st, Gmarket and Smart Store. The values are recorded on your device for lowest-price comparison.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2><span class="n">3</span>Third parties and external transfer</h2>
+          <ul>
+            <li>The extensions run no server of their own and transmit no data.</li>
+            <li>They contain no advertising, analytics or tracking tools.</li>
+            <li>They load no remote code and no external CDN assets — only files shipped in the extension package are executed.</li>
+            <li>The popup may show an affiliate link in its <b>SPONSOR</b> slot. If you click it, you go to an external site and that site’s own privacy policy applies from then on. The extension does not pass your information to that site.</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2><span class="n">4</span>Children’s privacy</h2>
+          <p>The extensions are not directed to children under 14 and do not knowingly collect personal data from children.</p>
+        </section>
+
+        <section>
+          <h2><span class="n">5</span>Changes to this policy</h2>
+          <p>If a new feature changes what is stored or which permissions are used, this page is updated and the “last updated” date above is revised. Significant changes are also described in the extension’s release notes.</p>
+        </section>
+
+        <div class="callout">In short — <b>nothing is collected and nothing is sent.</b> Settings and history stay in your browser.</div>
+
+        <div class="contact">
+          <b>Contact</b>
+          <a href="mailto:tinytools.info@gmail.com">tinytools.info@gmail.com</a>
+          <small class="muted">For any privacy question, email the address above.</small>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>PromptShield · CleanClip · RealDeal — © 2026</footer>
+
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('.seg button');
+    var blocks = document.querySelectorAll('[data-lang]');
+    function setLang(lang) {
+      document.documentElement.lang = lang;
+      blocks.forEach(function (el) {
+        el.classList.toggle('on', el.getAttribute('data-lang') === lang);
+      });
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === lang));
+      });
+    }
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
+    });
+    var swaps = document.querySelectorAll('.swap');
+    function applySwaps(lang) {
+      swaps.forEach(function (el) {
+        var v = el.getAttribute(lang === 'ko' ? 'data-ko' : 'data-en');
+        if (v) el.textContent = v;
+      });
+      document.title = lang === 'ko'
+        ? '개인정보처리방침 · PromptShield / CleanClip / RealDeal'
+        : 'Privacy Policy · PromptShield / CleanClip / RealDeal';
+    }
+    var base = setLang;
+    setLang = function (lang) { base(lang); applySwaps(lang); };
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.getAttribute('data-set')); });
+    });
+    var nav = (navigator.language || 'ko').toLowerCase();
+    setLang(nav.indexOf('ko') === 0 ? 'ko' : 'en');
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+{
+  "updatedAt": "2026-12-17",
+  "deals": [
+    {
+      "id": "goldbox",
+      "url": "https://link.coupang.com/a/jyvNS8N9tT",
+      "ko": {
+        "title": "오늘의 쿠팡 골드박스 · 매일 바뀌는 타임특가",
+        "body": "쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
+        "cta": "특가 보기"
+      },
+      "en": {
+        "title": "Coupang Goldbox · Daily Time Deals",
+        "body": "Includes a Coupang Partners affiliate link (we may earn a commission).",
+        "cta": "View Deal"
+      }
+    },
+    {
+      "id": "rocketfresh",
+      "url": "https://link.coupang.com/a/jyvNTYZ6Tk",
+      "ko": {
+        "title": "쿠팡 로켓프레시 · 신선식품 새벽배송 특가",
+        "body": "쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
+        "cta": "장보러 가기"
+      },
+      "en": {
+        "title": "Coupang Rocket Fresh · Grocery Deals",
+        "body": "Includes a Coupang Partners affiliate link (we may earn a commission).",
+        "cta": "View Deal"
+      }
+    },
+    {
+      "id": "samdasoo-2l",
+      "url": "https://link.coupang.com/a/jyvRcHjwl2",
+      "ko": {
+        "title": "제주삼다수 그린 무라벨 2L · 생수 특가",
+        "body": "쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
+        "cta": "특가 보기"
+      },
+      "en": {
+        "title": "Jeju Samdasoo Green Label-Free 2L",
+        "body": "Includes a Coupang Partners affiliate link (we may earn a commission).",
+        "cta": "View Deal"
+      }
+    },
+    {
+      "id": "tamsaa-water",
+      "url": "https://link.coupang.com/a/jyvR1MqijY",
+      "ko": {
+        "title": "탐사 샘물 무라벨 2L · 가성비 생수 특가",
+        "body": "쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
+        "cta": "특가 보기"
+      },
+      "en": {
+        "title": "Tamsaa Spring Water Label-Free 2L",
+        "body": "Includes a Coupang Partners affiliate link (we may earn a commission).",
+        "cta": "View Deal"
+      }
+    },
+    {
+      "id": "hanil-mat",
+      "url": "https://link.coupang.com/a/jyvNyayVtQ",
+      "ko": {
+        "title": "한일의료기 탄소열선 고급 전기요 HL-D205(25)",
+        "body": "쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
+        "cta": "특가 보기"
+      },
+      "en": {
+        "title": "Hanil Carbon Heated Mat HL-D205(25)",
+        "body": "Includes a Coupang Partners affiliate link (we may earn a commission).",
+        "cta": "View Deal"
+      }
+    },
+    {
+      "id": "coke-zero-zero",
+      "url": "https://link.coupang.com/a/jyvMFAFy1c",
+      "ko": {
+        "title": "코카콜라 제로제로 350ml 24개 · 음료 특가",
+        "body": "쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
+        "cta": "특가 보기"
+      },
+      "en": {
+        "title": "Coca-Cola Zero Zero 350ml x 24",
+        "body": "Includes a Coupang Partners affiliate link (we may earn a commission).",
+        "cta": "View Deal"
+      }
+    },
+    {
+      "id": "coke-original",
+      "url": "https://link.coupang.com/a/jwvHR2TJeK",
+      "ko": {
+        "title": "오늘의 쿠팡 추천 특가 · 코카콜라 오리지널",
+        "body": "쿠팡 파트너스 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.",
+        "cta": "특가 보기"
+      },
+      "en": {
+        "title": "Featured Deal · Coca-Cola Original",
+        "body": "Includes a Coupang Partners affiliate link (we may earn a commission).",
+        "cta": "View Deal"
+      }
+    }
+  ]
+}
